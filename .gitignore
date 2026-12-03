@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data (download it, see data/README.md)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+
+# Models (share via Google Drive)
+models/*
+!models/.gitkeep
+!models/README.md
+
+# Training outputs
+bb_out/
+*.joblib
+*.safetensors
+*.bin
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Flutter
+app/.dart_tool/
+app/build/
+app/.flutter-plugins*

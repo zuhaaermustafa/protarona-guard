@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system · প্রতারণা গার্ড</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla&family=Poppins:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232E2B4F'/%3E%3Ccircle cx='22' cy='22' r='4' fill='%23EDB867'/%3E%3C/svg%3E">
+<style>
+  .sw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 12px; }
+  .sw { font-size: 12px; } .sw div { height: 56px; border-radius: 14px; margin-bottom: 6px; border: 1px solid var(--line); }
+  .sw code { font-family: var(--mono); color: var(--muted); font-size: 11.5px; }
+  .type-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .type-row .lbl { flex: 0 0 170px; font-size: 12px; color: var(--muted); }
+  .chip { display: inline-flex; padding: 4px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; font-family: 'Hind Siliguri', sans-serif; }
+  .states { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+  .state h3 { margin: 0 0 10px; font-size: 13px; font-weight: 600; }
+  .state h3 span { font-weight: 400; color: var(--muted); }
+  .state .note { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+  .mini { height: 78px; border-radius: 6px 16px 16px 16px; background: var(--bubble); padding: 10px 12px; font-size: 15px; font-family: 'Hind Siliguri', sans-serif; overflow: hidden; border: 1.5px solid transparent; }
+  .minibtn { margin-top: 10px; min-height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; font-family: 'Hind Siliguri', sans-serif; }
+  .minihint { display: flex; justify-content: space-between; font-size: 11.5px; margin-top: 6px; color: var(--muted); font-family: 'Hind Siliguri', sans-serif; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="mark" href="index.html" aria-label="Protarona Guard home">P<span>G</span></a>
+    <nav class="side-nav" aria-label="App">
+      <a class="side-btn" href="index.html#inbox"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 13l2.5-7h11L20 13v6H4z"/><path d="M4 13h5l1 2h4l1-2h5"/></svg><span>Inbox</span></a>
+      <a class="side-btn" href="index.html#check"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5l2 2 4-4"/></svg><span>Check</span></a>
+      <a class="side-btn" href="index.html#lookup"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg><span>Number</span></a>
+      <a class="side-btn" href="index.html#spot"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Spot it</span></a>
+      <a class="side-btn" href="index.html#learn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 5.5C7 5 10 5.5 12 7.5c2-2 5-2.5 8-2v12.5c-3-.5-6 0-8 2-2-2-5-2.5-8-2z"/><path d="M12 7.5v12"/></svg><span>Learn</span></a>
+    </nav>
+    <div class="side-sep"></div>
+    <nav class="side-nav" aria-label="Project">
+      <a class="side-btn small" href="model.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 19V11M10 19V5M15 19v-6M20 19V8"/></svg><span>Model</span></a>
+      <a class="side-btn small" href="team.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.2.2 3.8 1.6 4.5 4.3"/></svg><span>Team</span></a>
+      <a class="side-btn small" href="design.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="3.5"/></svg><span>Design</span></a>
+    </nav>
+  </aside>
+  <div class="main-area">
+    <header class="topbar">
+      <div><p class="who" style="margin:0">Design system and states</p><p class="title">How it is built</p></div>
+      <div class="top-right"><span class="badge">Group 17</span></div>
+    </header>
+    <div class="columns">
+      <main class="content">
+        <div><h1 class="page-title">Design system</h1><p class="lead">Warm off-white base, one calm serif for big words, soft cards and bright accent tiles. Every colour has one job.</p></div>
+        <section id="colour" class="card">
+          <h2 class="section-title">Colour</h2>
+          <p class="eyebrow">Surfaces and ink</p>
+          <div class="sw-grid" style="margin-bottom:18px">
+            <div class="sw"><div style="background:var(--page)"></div><strong>Page</strong><br><code>#ECE6DA</code></div><div class="sw"><div style="background:var(--surface)"></div><strong>Surface</strong><br><code>#FFFDF8</code></div><div class="sw"><div style="background:var(--panel)"></div><strong>Panel</strong><br><code>#F5F0E7</code></div><div class="sw"><div style="background:var(--bubble)"></div><strong>Bubble</strong><br><code>#F2EDE3</code></div><div class="sw"><div style="background:var(--indigo)"></div><strong>Sidebar</strong><br><code>#2E2B4F</code></div><div class="sw"><div style="background:var(--ink)"></div><strong>Ink</strong><br><code>#1F1D19</code></div><div class="sw"><div style="background:var(--body)"></div><strong>Body</strong><br><code>#45413A</code></div><div class="sw"><div style="background:var(--muted)"></div><strong>Muted</strong><br><code>#6B655B</code></div>
+          </div>
+          <p class="eyebrow">Accent tiles</p>
+          <div class="sw-grid" style="margin-bottom:18px"><div class="sw"><div style="background:var(--orange)"></div><strong>Orange</strong><br><code>#EDB867</code></div><div class="sw"><div style="background:var(--coral)"></div><strong>Coral</strong><br><code>#D7735D</code></div><div class="sw"><div style="background:var(--aqua)"></div><strong>Aqua</strong><br><code>#A9CFC5</code></div></div>
+          <p class="eyebrow">Verdicts · strong and tint</p>
+          <div class="sw-grid"><div class="sw"><div style="display:flex;overflow:hidden"><span style="flex:1;background:var(--scam)"></span><span style="flex:1;background:var(--scam-tint)"></span></div><strong>Scam</strong><br><code>#A8432A #F4E0D7</code></div><div class="sw"><div style="display:flex;overflow:hidden"><span style="flex:1;background:var(--offer)"></span><span style="flex:1;background:var(--offer-tint)"></span></div><strong>Offer</strong><br><code>#85641A #F5E8CB</code></div><div class="sw"><div style="display:flex;overflow:hidden"><span style="flex:1;background:var(--normal)"></span><span style="flex:1;background:var(--normal-tint)"></span></div><strong>Normal</strong><br><code>#3F7A5F #E0ECE2</code></div><div class="sw"><div style="display:flex;overflow:hidden"><span style="flex:1;background:var(--unsure)"></span><span style="flex:1;background:var(--unsure-tint)"></span></div><strong>Unsure, error</strong><br><code>#6B655B #ECE6DA</code></div></div>
+        </section>
+        <section id="type" class="card">
+          <h2 class="section-title">Type</h2>
+          <div class="type-row"><span class="lbl">Verdict · Tiro Bangla 76</span><span lang="bn" style="font-family:var(--serif);font-size:60px;line-height:1;color:var(--scam)">প্রতারণা</span></div>
+          <div class="type-row"><span class="lbl">Headline · Tiro Bangla 40</span><span lang="bn" style="font-family:var(--serif);font-size:34px;line-height:1.15">মেসেজটা ঠিকঠাক?</span></div>
+          <div class="type-row"><span class="lbl">UI, English · Poppins 16</span><span style="font-size:16px;font-weight:500">Check it · Did we get it right?</span></div>
+          <div class="type-row"><span class="lbl">UI, Bangla · Hind Siliguri 16</span><span lang="bn" style="font-size:16px">বিকাশ কখনো SMS-এ PIN চায় না।</span></div>
+        </section>
+        <section id="components" class="card">
+          <h2 class="section-title">Components</h2>
+          <p class="eyebrow">Buttons · 14 px corners · at least 44 px tall</p>
+          <div class="btn-row" style="margin-bottom:20px"><button type="button" class="btn">Primary</button><button type="button" class="btn btn-ghost">Secondary</button><button type="button" class="btn" disabled>Disabled</button></div>
+          <p class="eyebrow">Verdict chips · always colour plus a word</p>
+          <div class="btn-row" style="margin-bottom:20px"><span class="chip" style="background:var(--scam-tint);color:var(--scam)">প্রতারণা</span><span class="chip" style="background:var(--offer-tint);color:var(--offer)">অফার</span><span class="chip" style="background:var(--normal-tint);color:var(--normal)">সাধারণ</span><span class="chip" style="background:var(--unsure-tint);color:var(--unsure)">অনিশ্চিত</span></div>
+          <p class="eyebrow">Accent tiles and the message bubble</p>
+          <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start">
+            <div class="fn-grid" style="flex:0 0 300px">
+              <span class="fn"><span class="top" style="background:var(--coral)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3.5l9 16H3z"/></svg></span><span class="label">Coral tile</span></span>
+              <span class="fn"><span class="top" style="background:var(--orange)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/></svg></span><span class="label">Orange tile</span></span>
+            </div>
+            <div style="flex:1 1 260px;min-width:0">
+              <div class="banner" style="margin:0 0 10px;background:var(--scam-tint);color:var(--scam)">সম্ভবত প্রতারণা · রিপ্লাই দিও না</div>
+              <div class="bubble" lang="bn" style="font-size:17px">চালু রাখতে এখনই <span class="hl" style="background:var(--scam-tint);box-shadow:inset 0 -3px 0 var(--scam)">PIN<sup>১</sup></span> দিন</div>
+            </div>
+          </div>
+        </section>
+        <section id="states"><h2 class="section-title" style="font-size:26px">Every state of the check screen</h2>
+          <p class="lead" style="margin-bottom:16px">So the build covers more than the happy path.</p>
+          <div class="states"><article class="card state"><h3>1 · Empty <span>· page just opened</span></h3><div class="mini" style="color:var(--disabled)">SMS-টা এখানে পেস্ট করো…</div><div class="minibtn" style="background:var(--soft);color:var(--disabled)">চেক করো</div><p class="note">Button disabled until there is text.</p></article><article class="card state"><h3>2 · Typing <span>· valid text</span></h3><div class="mini">আপনার বিকাশ একাউন্ট বন্ধ হবে। এখনই PIN দিন</div><div class="minihint"><span>রেডি? চেক করো।</span><span>৪২ অক্ষর</span></div><div class="minibtn" style="background:var(--indigo);color:#FFFDF8">চেক করো</div><p class="note">Live character count.</p></article><article class="card state"><h3>3 · Too short <span>· under 12 characters</span></h3><div class="mini" style="border-color:var(--scam)">PIN দিন</div><div class="minihint"><span style="color:var(--scam);font-weight:600">অন্তত ১২ অক্ষর দাও</span><span>৭ অক্ষর</span></div><div class="minibtn" style="background:var(--indigo);color:#FFFDF8">চেক করো</div><p class="note">Shown only after they press Check.</p></article><article class="card state"><h3>4 · Checking <span>· waiting for /predict</span></h3><div class="mini" style="color:var(--muted)">আপনার বিকাশ একাউন্ট বন্ধ হবে…</div><div class="minibtn" style="background:var(--indigo);color:#FFFDF8">দেখছি…</div><div class="loading-bar"><div></div></div><p class="note">Text locked, moving bar.</p></article><article class="card state"><h3>5 · Server down <span>· /predict fails</span></h3><div class="banner" style="margin:0;background:var(--soft);color:var(--ink);font-weight:400;align-items:flex-start;font-family:'Hind Siliguri',sans-serif"><div><strong>সার্ভার এখন একটু ব্যস্ত</strong><br><span style="font-size:13px;color:var(--body)">তোমার মেসেজ মুছে যায়নি। একটু পরে আবার চেষ্টা করো।</span></div></div><div class="minibtn" style="border:1.5px solid var(--indigo);color:var(--indigo)">আবার চেষ্টা করো</div><p class="note">Grey, never the scam colour. The text is kept.</p></article><article class="card state"><h3>6 · Offline <span>· no internet</span></h3><div class="banner" style="margin:0;background:var(--soft);color:var(--ink);font-weight:400;font-family:'Hind Siliguri',sans-serif"><div><strong>ইন্টারনেট নেই</strong><br><span style="font-size:13px;color:var(--body)">কানেক্ট হলে আবার চেক করো।</span></div></div><div class="minibtn" style="background:var(--soft);color:var(--disabled)">অপেক্ষা করছি…</div><p class="note">Checked before sending the request.</p></article><article class="card state"><h3>7 · Not sure <span>· scam probability in the middle</span></h3><p style="margin:0;font-family:var(--serif);font-size:38px;line-height:1.1;color:var(--unsure)">অনিশ্চিত</p><p style="margin:4px 0 0;font-size:14px;font-family:'Hind Siliguri',sans-serif">একটা জিনিস সন্দেহজনক, কিন্তু পুরো শিওর না।</p><p class="note">An honest middle ground instead of a forced guess.</p></article><article class="card state"><h3>8 · Report sent <span>· after “না, ভুল”</span></h3><div class="btn-row"><span class="chip" style="background:var(--normal-tint);color:var(--normal)">সাধারণ</span><span class="chip" style="background:var(--scam-tint);color:var(--scam)">প্রতারণা</span></div><div class="minibtn" style="background:var(--indigo);color:#FFFDF8;justify-content:flex-start;padding:0 14px">✓ রিপোর্ট টিমের কাছে গেছে</div><p class="note">One tap to correct, then a short confirmation.</p></article><article class="card state"><h3>9 · Very long <span>· over 1,000 characters</span></h3><div class="mini" style="color:var(--body)">প্রিয় গ্রাহক, আপনার একাউন্টের নিরাপত্তার জন্য নিচের ধাপগুলো অনুসরণ করুন। প্রথমে…</div><div class="minihint"><span style="color:var(--offer);font-weight:600">প্রথম ১,০০০ অক্ষর চেক হবে</span><span>১,২৪০ অক্ষর</span></div><p class="note">Pasted emails can be this long; SMS never are.</p></article></div>
+        </section>
+      </main>
+      <aside class="side-panel">
+        <div><h2 class="section-title">On this page</h2>
+          <div class="fn-grid">
+            <a class="fn" href="#colour" style="text-decoration:none"><span class="top" style="background:var(--orange)"></span><span class="label">Colour</span></a>
+            <a class="fn" href="#type" style="text-decoration:none"><span class="top" style="background:var(--aqua)"></span><span class="label">Type</span></a>
+            <a class="fn" href="#components" style="text-decoration:none"><span class="top" style="background:var(--coral)"></span><span class="label">Components</span></a>
+            <a class="fn" href="#states" style="text-decoration:none"><span class="top" style="background:var(--indigo)"></span><span class="label">States</span></a>
+          </div>
+        </div>
+        <div><h2 class="section-title">Rules</h2>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div class="tip"><b style="background:var(--indigo)">1</b><span>Never colour alone: every verdict has a word, and warnings have an icon.</span></div>
+            <div class="tip"><b style="background:var(--indigo)">2</b><span>Errors and “not sure” use grey, so they never look like a scam.</span></div>
+            <div class="tip"><b style="background:var(--indigo)">3</b><span>Dark text on bright tiles. White text only on the sidebar and dark buttons.</span></div>
+            <div class="tip"><b style="background:var(--indigo)">4</b><span>Big words in the serif, everything you tap in the sans.</span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <footer class="site-footer"><span>SWE 4506 · Design Project-I · Group 17</span><nav aria-label="Pages"><a href="index.html">App</a><a href="model.html">How the model works</a><a href="team.html">Team dashboard</a><a href="design.html">Design system</a></nav></footer>
+  </div>
+</div>
+
+</body>
+</html>

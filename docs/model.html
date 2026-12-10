@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the model works · প্রতারণা গার্ড</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla&family=Poppins:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232E2B4F'/%3E%3Ccircle cx='22' cy='22' r='4' fill='%23EDB867'/%3E%3C/svg%3E">
+<style>
+  .steps { display: flex; flex-wrap: wrap; gap: 10px; }
+  .step { min-width: 92px; min-height: 76px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12.5px; color: var(--muted); font-weight: 500; }
+  .step b { font-size: 20px; color: var(--ink); font-weight: 600; }
+  .step.done b { color: var(--muted); }
+  .step[aria-current="step"] { background: var(--coral); border-color: var(--coral); color: var(--ink); box-shadow: var(--shadow); }
+  .step[aria-current="step"] b { color: var(--ink); }
+  .stage { display: flex; flex-wrap: wrap; gap: 32px; }
+  .stage .explain { flex: 1 1 260px; min-width: 0; }
+  .stage .show { flex: 1.5 1 380px; min-width: 0; }
+  .code { margin: 0 0 20px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); background: var(--panel); padding: 8px 12px; border-radius: 10px; display: inline-block; }
+  .tag { font-family: var(--mono); font-size: 13px; background: var(--indigo); color: #FFFDF8; padding: 2px 8px; border-radius: 6px; }
+  .tok { display: inline-block; border: 1px solid var(--line-strong); background: var(--surface); border-radius: 10px; padding: 4px 10px; font-size: 17px; margin: 0 6px 8px 0; }
+  .tok.pair { border-style: dashed; }
+  .wrow { display: grid; grid-template-columns: 110px minmax(0,1fr) minmax(0,1fr); align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
+  .wrow .neg { display: flex; justify-content: flex-end; border-right: 1.5px solid var(--faint); }
+  .bar { display: block; height: 12px; transform-origin: left; animation: grow .5s ease-out both; }
+  .neg .bar { transform-origin: right; }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .prob { margin-bottom: 16px; } .prob .track { height: 14px; background: var(--bubble); border-radius: 7px; overflow: hidden; }
+  .stat { display: flex; align-items: center; gap: 14px; padding: 16px 18px; }
+  .stat strong { display: block; font-size: 22px; line-height: 1.1; }
+  @media (prefers-reduced-motion: reduce) { .bar { animation: none; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="mark" href="index.html" aria-label="Protarona Guard home">P<span>G</span></a>
+    <nav class="side-nav" aria-label="App">
+      <a class="side-btn" href="index.html#inbox"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 13l2.5-7h11L20 13v6H4z"/><path d="M4 13h5l1 2h4l1-2h5"/></svg><span>Inbox</span></a>
+      <a class="side-btn" href="index.html#check"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5l2 2 4-4"/></svg><span>Check</span></a>
+      <a class="side-btn" href="index.html#lookup"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg><span>Number</span></a>
+      <a class="side-btn" href="index.html#spot"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Spot it</span></a>
+      <a class="side-btn" href="index.html#learn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 5.5C7 5 10 5.5 12 7.5c2-2 5-2.5 8-2v12.5c-3-.5-6 0-8 2-2-2-5-2.5-8-2z"/><path d="M12 7.5v12"/></svg><span>Learn</span></a>
+    </nav>
+    <div class="side-sep"></div>
+    <nav class="side-nav" aria-label="Project">
+      <a class="side-btn small" href="model.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 19V11M10 19V5M15 19v-6M20 19V8"/></svg><span>Model</span></a>
+      <a class="side-btn small" href="team.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.2.2 3.8 1.6 4.5 4.3"/></svg><span>Team</span></a>
+      <a class="side-btn small" href="design.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="3.5"/></svg><span>Design</span></a>
+    </nav>
+  </aside>
+  <div class="main-area">
+    <header class="topbar">
+      <div><p class="who" style="margin:0">How the model works</p><p class="title">Follow one message</p></div>
+      <div class="top-right"><span class="badge">Group 17</span></div>
+    </header>
+    <div class="columns">
+      <main class="content">
+        <div><h1 class="page-title">Follow one SMS through the model</h1>
+        <p class="lead">Six steps turn a pasted message into a verdict. Pick a step to see what changes, and which part of our code does it.</p></div>
+        <div class="steps" id="steps" aria-label="Pipeline steps"></div>
+        <section class="card stage" aria-live="polite">
+          <div class="explain">
+            <p class="eyebrow" id="step-of"></p>
+            <h2 class="section-title" style="font-size:28px;line-height:1.15" id="step-title"></h2>
+            <p style="margin:0 0 16px;color:var(--body)" id="step-what"></p>
+            <p class="code" id="step-code"></p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-ghost" id="prev" aria-label="Previous step">←</button>
+              <button type="button" class="btn" id="next">Next step →</button>
+            </div>
+          </div>
+          <div class="show fade-in" id="show"></div>
+        </section>
+      </main>
+      <aside class="side-panel">
+        <div><h2 class="section-title">The data</h2>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="card stat"><span class="tile-icon" style="background:var(--scam-tint);color:var(--scam)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg></span><div><strong>10,283</strong><span class="small">BTTC messages · Mendeley Data</span></div></div>
+            <div class="card stat"><span class="tile-icon" style="background:var(--offer-tint);color:var(--offer)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg></span><div><strong>2,772</strong><span class="small">BanglaBarta messages · Mendeley Data</span></div></div>
+            <div class="card stat"><span class="tile-icon" style="background:var(--normal-tint);color:var(--normal)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="3" width="10" height="18" rx="2.5"/></svg></span><div><strong>50–100</strong><span class="small">from our own phones · test only</span></div></div>
+          </div>
+        </div>
+        <div><h2 class="section-title">Split once</h2>
+          <div class="card" style="padding:18px">
+            <div aria-hidden="true" style="display:flex;height:12px;border-radius:6px;overflow:hidden;margin-bottom:10px"><span style="flex:70;background:var(--indigo)"></span><span style="flex:15;background:var(--orange)"></span><span style="flex:15;background:var(--coral)"></span></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600"><span>Train 70%</span><span>Val 15%</span><span>Test 15%</span></div>
+            <p class="small" style="margin:8px 0 0">The test part is opened once, at the end, so the final score is honest.</p>
+          </div>
+        </div>
+        <div><h2 class="section-title">Three models compared</h2>
+          <div class="card" style="padding:6px 18px">
+            <p style="display:flex;justify-content:space-between;gap:10px;margin:0;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px"><span>TF-IDF + Logistic Regression</span><span class="small">after training</span></p>
+            <p style="display:flex;justify-content:space-between;gap:10px;margin:0;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px"><span>Logistic Regression in NumPy</span><span class="small">after training</span></p>
+            <p style="display:flex;justify-content:space-between;gap:10px;margin:0;padding:12px 0;font-size:14px"><span>BanglaBERT, fine-tuned</span><span class="small">after training</span></p>
+          </div>
+          <p class="small" style="margin:10px 2px 0">Main number: Scam recall. A missed scam costs someone money.</p>
+        </div>
+      </aside>
+    </div>
+    <footer class="site-footer"><span>SWE 4506 · Design Project-I · Group 17</span><nav aria-label="Pages"><a href="index.html">App</a><a href="model.html">How the model works</a><a href="team.html">Team dashboard</a><a href="design.html">Design system</a></nav></footer>
+  </div>
+</div>
+<script>
+const STEPS = [
+  { name: 'Raw SMS', title: 'The message as it arrives', what: 'A user pastes this into the web app. It has a prize, a phone number and a short link, with Bangla and English digits mixed.', code: 'web app → POST /predict {"text": …}' },
+  { name: 'Clean', title: 'Make the same thing look the same', what: 'Every scam has a different number and link, but having one is the clue. So we replace them with tags, fix Bangla characters and drop punctuation.', code: 'src/clean.py → clean(text)' },
+  { name: 'Split into words', title: 'Break it into pieces', what: 'The cleaned text becomes single words and word pairs. Pairs like “কল করুন” carry meaning that single words miss.', code: 'TfidfVectorizer(ngram_range=(1, 2))' },
+  { name: 'Weigh', title: 'Every word has a weight', what: 'During training, Logistic Regression learned how much each word pushes a message towards each group. These are the strongest ones in this message.', code: 'LogisticRegression(class_weight="balanced")' },
+  { name: 'Score', title: 'Add it up into probabilities', what: 'The weights are added up and turned into a probability for each of the three groups. The three always sum to 100%.', code: 'model.predict_proba([text])' },
+  { name: 'Verdict', title: 'Show the answer, with the reason', what: 'The app shows the group and highlights the words that pushed hardest towards it, so the user understands why.', code: '→ {"label": "Scam", "top_words": […]}' }
+];
+const RAW = 'অভিনন্দন! আপনি ৫০,০০০ টাকা জিতেছেন। কল করুন 01712345678 অথবা ভিজিট করুন https://bit.ly/abc12';
+const CLEANED = ['অভিনন্দন', 'আপনি', '<AMOUNT>', 'টাকা', 'জিতেছেন', 'কল', 'করুন', '<PHONE>', 'অথবা', 'ভিজিট', 'করুন', '<URL>'];
+const PAIRS = ['আপনি <AMOUNT>', '<AMOUNT> টাকা', 'টাকা জিতেছেন', 'কল করুন', 'করুন <PHONE>', 'ভিজিট করুন'];
+const WEIGHTS = [['জিতেছেন', .9], ['<URL>', .8], ['অভিনন্দন', .7], ['<PHONE>', .6], ['কল করুন', .5], ['টাকা', .2], ['আপনি', -.1], ['অথবা', -.2]];
+const PROBS = [['Scam · প্রতারণা', .86, 'var(--scam)'], ['Promotional · অফার', .10, 'var(--offer-mark)'], ['Normal · সাধারণ', .04, 'var(--normal)']];
+const FINAL = ['অভিনন্দন!', 'আপনি', '৫০,০০০', 'টাকা', 'জিতেছেন।', 'কল', 'করুন', '01712345678', 'অথবা', 'ভিজিট', 'করুন', 'https://bit.ly/abc12'];
+const HOT = [0, 4, 5, 7, 11];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const NOTE = '<p class="small" style="margin:14px 0 0" lang="en">Illustrative values to show the idea. Real ones come from training.</p>';
+let step = 0;
+
+const SHOW = [
+  () => `<p class="small" style="margin:0 0 8px">From 01557XXXXX</p><div class="bubble" lang="bn" style="line-height:1.8">${esc(RAW)}</div>`,
+  () => `<div class="bubble" lang="bn" style="line-height:2">${CLEANED.map((w) => w.startsWith('<') ? `<span class="tag">${esc(w)}</span>` : esc(w)).join(' ')}</div>
+    <div lang="en" style="margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;font-size:15px">
+      <div><span class="tag">&lt;AMOUNT&gt;</span><br>৫০,০০০ became a tag</div>
+      <div><span class="tag">&lt;PHONE&gt;</span><br>Every number now looks the same</div>
+      <div><span class="tag">&lt;URL&gt;</span><br>The link is gone, the clue stays</div></div>`,
+  () => `<p lang="en" style="margin:0 0 10px;font-size:15px;color:var(--body)">Single words</p><div lang="bn" style="margin-bottom:12px">${CLEANED.map((w) => `<span class="tok">${esc(w)}</span>`).join('')}</div>
+    <p lang="en" style="margin:0 0 10px;font-size:15px;color:var(--body)">Word pairs, so the model also sees phrases</p><div lang="bn">${PAIRS.map((w) => `<span class="tok pair">${esc(w)}</span>`).join('')}</div>`,
+  () => `<div lang="en" class="small" style="display:flex;justify-content:space-between;margin-bottom:8px;padding-left:120px"><span>← towards Normal</span><span>towards Scam →</span></div>
+    ${WEIGHTS.map(([w, v]) => `<div class="wrow"><span lang="bn" style="font-size:16px">${esc(w)}</span>
+      <span class="neg">${v < 0 ? `<span class="bar" style="width:${-v * 100}%;background:var(--normal);border-radius:6px 0 0 6px"></span>` : ''}</span>
+      <span style="display:flex">${v > 0 ? `<span class="bar" style="width:${v * 100}%;background:var(--coral);border-radius:0 6px 6px 0"></span>` : ''}</span></div>`).join('')}${NOTE}`,
+  () => `${PROBS.map(([l, p, c]) => `<div class="prob"><div style="display:flex;justify-content:space-between;font-size:17px;margin-bottom:6px"><span>${l}</span><strong>${Math.round(p * 100)}%</strong></div>
+      <div class="track"><span class="bar" style="height:100%;width:${p * 100}%;background:${c};border-radius:7px"></span></div></div>`).join('')}
+    <p lang="en" style="margin:4px 0 0;font-size:15px;color:var(--body)">Scam is above our warning threshold, so the app warns. We choose the threshold on the validation set: catch as many scams as possible without too many false alarms.</p>${NOTE}`,
+  () => `<p lang="en" class="small" style="margin:0;font-size:15px">What the user sees</p>
+    <p style="margin:0 0 14px;font-family:var(--serif);font-size:60px;line-height:1.05;color:var(--scam)" lang="bn">প্রতারণা</p>
+    <div class="bubble" lang="bn">${FINAL.map((w, i) => HOT.includes(i) ? `<span class="hl" style="background:var(--scam-tint);box-shadow:inset 0 -3px 0 var(--scam)">${esc(w)}</span>` : esc(w)).join(' ')}</div>
+    <p lang="en" style="margin:14px 0 0;font-size:15px;color:var(--body)">The highlighted words are the ones with the biggest Scam weights from step 4, so the explanation comes straight from the model.</p>`
+];
+
+function render() {
+  document.getElementById('steps').innerHTML = STEPS.map((s, i) =>
+    `<button type="button" class="step${i < step ? ' done' : ''}" data-i="${i}" aria-current="${i === step ? 'step' : 'false'}"><b>${i + 1}</b>${s.name}</button>`).join('');
+  const s = STEPS[step];
+  document.getElementById('step-of').textContent = `STEP ${step + 1} OF ${STEPS.length}`;
+  document.getElementById('step-title').textContent = s.title;
+  document.getElementById('step-what').textContent = s.what;
+  document.getElementById('step-code').textContent = s.code;
+  const show = document.getElementById('show');
+  show.innerHTML = SHOW[step]();
+  show.classList.remove('fade-in'); void show.offsetWidth; show.classList.add('fade-in');
+  document.getElementById('prev').disabled = step === 0;
+  const next = document.getElementById('next');
+  next.disabled = step === STEPS.length - 1;
+  next.textContent = step === STEPS.length - 1 ? 'Done' : 'Next step →';
+}
+document.getElementById('steps').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { step = Number(b.dataset.i); render(); } });
+document.getElementById('prev').addEventListener('click', () => { step = Math.max(0, step - 1); render(); });
+document.getElementById('next').addEventListener('click', () => { step = Math.min(STEPS.length - 1, step + 1); render(); });
+render();
+</script>
+</body>
+</html>
